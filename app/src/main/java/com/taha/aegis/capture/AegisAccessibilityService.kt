@@ -70,6 +70,7 @@ class AegisAccessibilityService : AccessibilityService() {
     companion object {
         const val ACTION_CAPTURE = "com.taha.aegis.capture.SECURE_TEXT"
         const val ACTION_AUTOTAP_CHANGED = "com.taha.aegis.capture.AUTO_TAP_CHANGED"
+        const val EXTRA_SHOW_AUTOTAP_START = "show_autotap_start"
         const val EXTRA_USE_CACHE = "use_cache"
         private const val SYSTEM_UI = "com.android.systemui"
         private const val LAUNCHER = "com.sec.android.app.launcher"
@@ -119,6 +120,14 @@ class AegisAccessibilityService : AccessibilityService() {
             context.sendBroadcast(Intent(ACTION_AUTOTAP_CHANGED).setPackage(context.packageName))
         }
 
+        fun requestAutoTapStart(context: Context) {
+            context.sendBroadcast(
+                Intent(ACTION_AUTOTAP_CHANGED)
+                    .setPackage(context.packageName)
+                    .putExtra(EXTRA_SHOW_AUTOTAP_START, true)
+            )
+        }
+
         fun isEnabled(context: Context): Boolean {
             val expected = "${context.packageName}/${AegisAccessibilityService::class.java.name}"
             val enabled = runCatching {
@@ -135,6 +144,7 @@ class AegisAccessibilityService : AccessibilityService() {
     private val autoTapHandler = Handler(Looper.getMainLooper())
     private val autoTapStore by lazy { AutoTapStore(this) }
     private var stopOverlay: View? = null
+    private var startOverlayRequested = false
     private val autoTapRunnable = object : Runnable {
         override fun run() = performAutoTap()
     }
@@ -153,6 +163,7 @@ class AegisAccessibilityService : AccessibilityService() {
                     if (intent?.action == ACTION_CAPTURE) {
                         captureNow(intent.getBooleanExtra(EXTRA_USE_CACHE, false))
                     } else if (intent?.action == ACTION_AUTOTAP_CHANGED) {
+                        startOverlayRequested = intent.getBooleanExtra(EXTRA_SHOW_AUTOTAP_START, false)
                         scheduleAutoTap()
                     }
                 }
@@ -201,6 +212,7 @@ class AegisAccessibilityService : AccessibilityService() {
         }
         if (type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
             pkg == autoTapStore.targetPackage &&
+            startOverlayRequested &&
             !autoTapStore.awaitingTap && !autoTapStore.running
         ) {
             showStartOverlay()
@@ -268,6 +280,7 @@ class AegisAccessibilityService : AccessibilityService() {
             setPadding(18, 0, 18, 0)
             setBackgroundColor(android.graphics.Color.rgb(31, 125, 91))
             setOnClickListener {
+                startOverlayRequested = false
                 autoTapStore.awaitingTap = true
                 scheduleAutoTap()
             }

@@ -239,7 +239,7 @@ fun AutoTapScreen(onBack: () -> Unit) {
                             store.y = 0
                             store.running = false
                             store.awaitingTap = false
-                            AegisAccessibilityService.notifyAutoTapChanged(context)
+                            AegisAccessibilityService.requestAutoTapStart(context)
                             packageManager.getLaunchIntentForPackage(target.packageName)?.let {
                                 context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                             }
