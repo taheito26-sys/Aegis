@@ -173,6 +173,24 @@ fun AutoTapScreen(onBack: () -> Unit) {
                         } else {
                             Text("Search and select one app to continue.", color = TextSecondary)
                         }
+                        Button(
+                            onClick = {
+                                search = ""
+                                appliedSearch = ""
+                                dropdownExpanded = false
+                                store.running = false
+                                store.awaitingTap = false
+                                store.targetPackage = ""
+                                store.x = 0
+                                store.y = 0
+                                AegisAccessibilityService.notifyAutoTapChanged(context)
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = TextSecondary.copy(alpha = 0.14f),
+                                contentColor = TextPrimary
+                            )
+                        ) { Text("RESET APP SELECTION") }
                     }
                 }
             }
