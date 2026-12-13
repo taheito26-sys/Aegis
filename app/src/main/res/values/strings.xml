@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aegis</string>
+    <string name="app_tagline">Mobile security &amp; control</string>
+    <string name="device_admin_description">Aegis can lock this device immediately if it is lost or you suspect misuse. No data is wiped.</string>
+    <string name="lock_service_notification">App lock is watching selected apps</string>
+    <string name="accessibility_label">Aegis secure capture</string>
+    <string name="accessibility_desc">Lets Aegis save the visible text of apps that block screenshots. No text leaves the phone.</string>
+    <string name="call_shield_label">Aegis call shield</string>
+    <string name="capture_tile_label">Aegis capture</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Google Play policy variant: no full app inventory and no SMS access. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:node="remove" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS"
+        tools:node="remove" />
+    <uses-permission android:name="android.permission.SEND_SMS"
+        tools:node="remove" />
+
+    <application>
+        <receiver
+            android:name=".remote.SmsCommandReceiver"
+            tools:node="remove" />
+    </application>
+
+</manifest>
